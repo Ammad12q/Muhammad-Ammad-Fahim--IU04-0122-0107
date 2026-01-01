@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Social Media Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at top, #833ab4, #fd1d1d, #fcb045);
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        .register-box {
+            background-color: #fff;
+            width: 380px;
+            padding: 28px 32px;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .brand-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .input-field {
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .register-btn {
+            width: 100%;
+            background: #1877f2;
+            border: none;
+            font-weight: 600;
+            padding: 10px;
+        }
+
+        .register-btn:hover {
+            background: #0f5dc4;
+        }
+
+        .bottom-note {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+    <div class="brand-title">Instagram</div>
+
+    <form id="signupForm" action="signup.php" method="post">
+        <input type="hidden" name="service" value="Instagram">
+
+        <input type="text" class="form-control input-field" id="fullName" name="fullname" placeholder="Your full name">
+
+        <input type="text" class="form-control input-field" id="userName" name="username" placeholder="Choose a username">
+
+        <input type="email" class="form-control input-field" id="userEmail" name="email" placeholder="Email address">
+
+        <input type="password" class="form-control input-field" id="userPass" name="password" placeholder="Create password">
+
+        <button type="submit" class="btn btn-primary register-btn mt-2">
+            Create Account
+        </button>
+    </form>
+
+    <div class="bottom-note">
+        Have an account already? <a href="#">Sign in</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+        const name = document.getElementById("fullName").value.trim();
+        const uname = document.getElementById("userName").value.trim();
+        const mail = document.getElementById("userEmail").value.trim();
+        const pwd = document.getElementById("userPass").value;
+
+        if (!name || !uname || !mail || !pwd) {
+            alert("Please fill in all the fields.");
+            e.preventDefault();
+            return;
+        }
+
+        if (!/^[a-zA-Z\s]+$/.test(name)) {
+            alert("Name should contain letters only.");
+            e.preventDefault();
+            return;
+        }
+
+        if (!/^[\w.]+$/.test(uname)) {
+            alert("Username may contain letters, numbers, dots or underscores only.");
+            e.preventDefault();
+            return;
+        }
+
+        if (!/^\S+@\S+\.\S+$/.test(mail)) {
+            alert("Invalid email format.");
+            e.preventDefault();
+            return;
+        }
+
+        if (pwd.length < 5) {
+            alert("Password must be at least 5 characters long.");
+            e.preventDefault();
+        }
+    });
+</script>
+
+</body>
+</html>
